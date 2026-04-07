@@ -2,7 +2,7 @@ from symbols import SymbolsTable
 from tokens import Token, TokenType
 from re import match, search
 
-valid_chars = r"(\d|[\+\-\*/]|\s)"
+valid_chars = r"(\d|[\+\-\*/]|\s|\.)"
 
 
 class Lexer:
@@ -65,6 +65,9 @@ class Lexer:
                 type = TokenType.NUM
                 value = int(s)
 
+            case str(s) if match(r"^[0-9]\.?[0-9]*$", s) is not None:
+                type = TokenType.NUM
+                value = float(s)
             case _:
                 raise ValueError(f"value {token_str} is not a valid token")
 
